@@ -1,2 +1,0 @@
-include ':app', ':rtsp', ':encoder'
-rootProject.name='RTSPPusher'
