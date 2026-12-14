@@ -1,0 +1,27 @@
+.login-card .ant-form-item-label > label {
+  color: color-mix(in srgb, var(--ant-color-brand-ink) 70%, var(--ant-color-bg-container));
+  font-weight: 500;
+}
+
+.login-card .ant-input-affix-wrapper {
+  padding: 9px 13px;
+  background: color-mix(in srgb, var(--ant-color-bg-container) 97%, var(--ant-color-primary));
+  border-color: color-mix(in srgb, var(--ant-color-nav-bg) 14%, var(--ant-color-bg-container));
+}
+
+.login-card .ant-input-prefix .anticon {
+  font-size: 18px;
+  color: color-mix(in srgb, var(--ant-color-brand-ink) 55%, var(--ant-color-bg-container));
+}
+
+.login-card .ant-input-prefix {
+  margin-inline-end: 11px;
+}
+
+.login-card__options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -2px 0 22px;
+  font-size: 13px;
+}

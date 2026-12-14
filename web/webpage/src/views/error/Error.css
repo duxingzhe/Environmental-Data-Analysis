@@ -1,0 +1,23 @@
+.error-card__code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  color: var(--ant-color-primary);
+}
+
+.error-card__code .anticon {
+  font-size: 28px;
+}
+
+.error-card__code span {
+  font-size: 76px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 4px;
+}
+
+.error-card .login-card__head {
+  margin-bottom: 26px;
+}

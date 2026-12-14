@@ -9,7 +9,7 @@ import envTheme from "./style/Token.jsx";
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ConfigProvider theme={envTheme}>
-      <RouterProvider router={router} />,
+      <RouterProvider router={router} />
     </ConfigProvider>
   </StrictMode>,
 )
