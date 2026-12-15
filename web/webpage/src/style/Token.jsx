@@ -1,8 +1,6 @@
 import {theme} from "antd";
 
-const isDarkMode = true;
-
-const envTheme = {
+export const getThemeConfig = (isDarkMode) => ({
   cssVar: true,
   algorithm: isDarkMode ? theme.darkAlgorithm : theme.defaultAlgorithm,
   token: {
@@ -17,6 +15,4 @@ const envTheme = {
     colorEventCritical: '#D9534F',
     colorTableHeaderBg: '#E6EEF0',
   },
-};
-
-export default envTheme;
+});
