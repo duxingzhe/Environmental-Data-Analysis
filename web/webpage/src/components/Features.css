@@ -15,7 +15,7 @@
   border: 1px solid color-mix(in srgb, var(--ant-color-bg-container) 72%, transparent);
   border-radius: 12px;
   background: color-mix(in srgb, var(--ant-color-bg-container) 48%, transparent);
-  color: color-mix(in srgb, var(--ant-color-brand-ink) 72%, var(--ant-color-bg-container));
+  color: var(--auth-on-surface-secondary, var(--ant-color-text-secondary));
   font-size: 13px;
 }
 
@@ -25,7 +25,7 @@
   width: 26px;
   height: 26px;
   border-radius: 8px;
-  color: var(--ant-color-primary);
+  color: var(--auth-accent-on-surface, var(--ant-color-primary));
   background: color-mix(in srgb, var(--ant-color-primary) 10%, transparent);
 }
 

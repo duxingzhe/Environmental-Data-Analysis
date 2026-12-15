@@ -1,10 +1,15 @@
 .auth-page {
+  --auth-on-surface: var(--ant-color-text);
+  --auth-on-surface-secondary: var(--ant-color-text-secondary);
+  --auth-on-surface-tertiary: var(--ant-color-text-tertiary);
+  --auth-accent-on-surface: color-mix(in srgb, var(--ant-color-primary) 45%, var(--ant-color-text));
+
   position: fixed;
   inset: 0;
   display: flex;
   flex-direction: column;
   overflow: auto;
-  color-scheme: light;
+  color-scheme: var(--ant-color-scheme, light);
   font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   background:
     linear-gradient(
@@ -48,7 +53,7 @@
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  color: var(--ant-color-bg-container);
+  color: var(--auth-accent-on-surface, var(--ant-color-primary));
   background: linear-gradient(
     140deg,
     var(--ant-color-primary),
@@ -67,7 +72,7 @@
   border: 1px solid color-mix(in srgb, var(--ant-color-bg-container) 75%, transparent);
   border-radius: 999px;
   background: color-mix(in srgb, var(--ant-color-bg-container) 42%, transparent);
-  color: color-mix(in srgb, var(--ant-color-brand-ink) 78%, var(--ant-color-bg-container));
+  color: var(--auth-on-surface-secondary, var(--ant-color-text-secondary));
   font-size: 13px;
   letter-spacing: 1px;
 }
@@ -98,7 +103,7 @@
   border: 1px solid color-mix(in srgb, var(--ant-color-bg-container) 70%, transparent);
   border-radius: 999px;
   background: color-mix(in srgb, var(--ant-color-bg-container) 50%, transparent);
-  color: var(--ant-color-primary);
+  color: var(--auth-accent-on-surface, var(--ant-color-primary));
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 2px;
@@ -146,13 +151,13 @@
   margin: 0 0 8px;
   font-size: 26px;
   font-weight: 600;
-  color: var(--ant-color-brand-ink);
+  color: var(--auth-on-surface, var(--ant-color-text));
 }
 
 .auth-card__head p {
   margin: 0;
   font-size: 14px;
-  color: color-mix(in srgb, var(--ant-color-brand-ink) 48%, var(--ant-color-bg-container));
+  color: var(--auth-on-surface-secondary, var(--ant-color-text-secondary));
 }
 
 .auth-submit {
@@ -160,6 +165,7 @@
   font-size: 16px;
   font-weight: 600;
   letter-spacing: 4px;
+  margin-top: 20px;
 }
 
 .auth-card__footer {
@@ -170,7 +176,7 @@
   margin-top: 18px;
   padding-top: 14px;
   border-top: 1px solid color-mix(in srgb, var(--ant-color-nav-bg) 8%, var(--ant-color-bg-container));
-  color: color-mix(in srgb, var(--ant-color-brand-ink) 42%, var(--ant-color-bg-container));
+  color: var(--auth-on-surface-tertiary, var(--ant-color-text-tertiary));
   font-size: 12px;
 }
 

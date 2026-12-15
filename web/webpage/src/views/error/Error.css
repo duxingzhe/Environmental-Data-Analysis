@@ -4,7 +4,7 @@
   justify-content: center;
   gap: 14px;
   margin-bottom: 24px;
-  color: var(--ant-color-primary);
+  color: var(--auth-accent-on-surface, var(--ant-color-primary));
 }
 
 .error-card__code .anticon {

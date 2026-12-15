@@ -1,5 +1,5 @@
 .login-card .ant-form-item-label > label {
-  color: color-mix(in srgb, var(--ant-color-brand-ink) 70%, var(--ant-color-bg-container));
+  color: var(--auth-on-surface-secondary, var(--ant-color-text-secondary));
   font-weight: 500;
 }
 
@@ -11,7 +11,7 @@
 
 .login-card .ant-input-prefix .anticon {
   font-size: 18px;
-  color: color-mix(in srgb, var(--ant-color-brand-ink) 55%, var(--ant-color-bg-container));
+  color: var(--auth-on-surface-secondary, var(--ant-color-text-secondary));
 }
 
 .login-card .ant-input-prefix {
