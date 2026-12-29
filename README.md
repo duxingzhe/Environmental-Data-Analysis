@@ -1,20 +1,35 @@
-# Environmental-Data-Analysis
+# Environmental Data Analysis
 
-A Project for Environmental Science and Computer Science.
+一个融合环境科学与计算机科学的项目。
 
-## First Step
+A Project for Environmental Science and Computer Science
 
-I have a script for Python spider to copy PM2.5 data from a website and store the data into MySQL.
+## 项目目的
 
-I also record the daily data of my local weather.
+整合计算机专业知识与环境相关知识，用技术手段观察、记录和分析身边的环境数据。
 
-## Second Step
+## 项目结构
 
-Use Android app to upload data.
+### script — 数据采集与分析
 
-Use PHP to upload data.
+- **spider**：Python 爬虫，支持多线程与代理，通过解密网站加密参数采集各城市的空气质量指数（AQI）、污染物浓度和温度的日/月历史数据，并存入 MySQL 数据库。
+- **data-analysis**：Python 数据分析脚本，从数据库中查询空气质量指数、污染物浓度和温度数据，并使用 cartopy 绘制地图可视化，另有人口数据分析。
+- **R**：使用 R 语言绘制 ggplot 图表和饼图。
+- **SQL**：MySQL 数据库管理脚本。
 
-Use Qt5, OpenCV and other technologies to analysis the photo and video which was taken by myself.
+### web — Web 应用
+
+- **webpage**：基于 React、Vite 和 Ant Design 的前端页面，支持暗色模式切换，使用 @ant-design/charts 进行数据可视化展示。
+- **springboot**：基于 Spring Boot 的后端服务，包含用户模块，提供数据接口。
+
+### article — 分析成果与资料
+
+- 《河源市、广州市、郑州市空气质量月数据分析》等文章，对比南北方城市在空气质量、污染物浓度和温度上的差异，并配以可视化图表。
+- 《巴黎协定》中英文原文、联合国可持续发展议程等气候相关资料。
+
+## 项目演进
+
+项目最初由 Python 爬虫起步，将 PM2.5 等环境数据采集入库，逐步扩展出数据分析、可视化与前后端应用，形成了一条从「采集 → 存储 → 分析 → 展示」的完整链路。
 
 #### 天知道
 
@@ -50,6 +65,10 @@ Use Qt5, OpenCV and other technologies to analysis the photo and video which was
 
 会射中谁的胸膛和梦想
 
-#### 本项目目的
+#### 关于纪录片
 
-环球同此凉热，你我共同感受
+这首《天知道》出自纪录片《环球同此凉热》。正是这部纪录片提醒了我该怎么做——它让我意识到，气候变化并非遥远的宏大叙事，而是与每个人的生活息息相关。与其坐而观望，不如用自己的所学做一点力所能及的事，于是有了这个项目。
+
+#### 写在最后
+
+环球同此凉热。气候对每一个人都是公平的，没有谁能置身事外，也没有谁能真正逃离。面对气候变化带来的挑战，我们唯有正视它、理解它、应对它。愿这个小小的项目，能成为一份微薄却真诚的回答。
