@@ -1,7 +1,16 @@
-import {createBrowserRouter, Navigate,} from "react-router";
+import { createBrowserRouter, Navigate } from "react-router";
 import Index from '../views/layout/Index.jsx'
 import Error from '../views/error/Error.jsx'
 import Generator from '../views/generator/Generator.jsx'
+import Disclaimer from '../views/disclaimer/Disclaimer.jsx'
+import { hasAcceptedDisclaimer } from '../utils/disclaimerStore.js'
+
+function RequireDisclaimer({ children }) {
+  if (!hasAcceptedDisclaimer()) {
+    return <Navigate to="/disclaimer" replace />;
+  }
+  return children;
+}
 
 const router = createBrowserRouter([
   {
@@ -13,8 +22,16 @@ const router = createBrowserRouter([
     element: <Index />,
   },
   {
+    path: "/disclaimer",
+    element: <Disclaimer />,
+  },
+  {
     path: "/generator",
-    element: <Generator />,
+    element: (
+      <RequireDisclaimer>
+        <Generator />
+      </RequireDisclaimer>
+    ),
   },
   {
     path: "*",

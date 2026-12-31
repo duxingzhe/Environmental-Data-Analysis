@@ -31,7 +31,7 @@ export default function Index() {
     >
       <div className="auth-card__head">
         <h2>欢迎使用</h2>
-        <p>请直接进入，需同意条款后方可使用，严禁导入生产环境</p>
+        <p>进入系统前，请先阅读并同意免责声明与数据风险提示</p>
       </div>
 
       <Button
@@ -39,15 +39,15 @@ export default function Index() {
         size="large"
         block
         className="auth-submit index-card__enter"
-        onClick={() => navigate('/generator')}
+        onClick={() => navigate('/disclaimer')}
       >
-        进入系统
+        阅读免责声明并进入
         <ArrowRightOutlined />
       </Button>
 
       <div className="auth-card__footer">
         <SafetyCertificateOutlined />
-        模拟数据谨慎使用，操作将被记录
+        模拟数据仅限测试与演示，严禁导入生产环境
       </div>
     </AuthLayout>
   );
