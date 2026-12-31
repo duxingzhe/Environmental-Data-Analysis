@@ -34,6 +34,22 @@
   gap: 20px;
 }
 
+.disclaimer-header__right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.disclaimer-header .ant-switch {
+  flex: none;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.disclaimer-header .ant-switch.ant-switch-checked {
+  background: var(--ant-color-primary);
+}
+
 .disclaimer-brand {
   display: flex;
   align-items: center;
@@ -436,15 +452,34 @@
   color: color-mix(in srgb, var(--ant-color-brand-ink) 58%, var(--ant-color-bg-container));
 }
 
-/* ---------- 暗色适配 ---------- */
-@media (prefers-color-scheme: dark) {
-  .disclaimer-intro h1 {
-    color: var(--ant-color-text);
-  }
+/* ---------- 暗色模式适配 ---------- */
+.disclaimer-page.is-dark {
+  background:
+    linear-gradient(
+      115deg,
+      rgba(8, 19, 27, 0.92),
+      rgba(12, 32, 42, 0.86) 56%,
+      rgba(8, 23, 27, 0.92)
+    ),
+    url('/background.png') center / cover no-repeat;
+}
 
-  .disclaimer-lead {
-    color: var(--ant-color-text-secondary);
-  }
+.disclaimer-page.is-dark .disclaimer-intro h1 {
+  color: var(--ant-color-text);
+  text-shadow: none;
+}
+
+.disclaimer-page.is-dark .disclaimer-lead {
+  color: var(--ant-color-text-secondary);
+}
+
+.disclaimer-page.is-dark .disclaimer-footer {
+  color: var(--ant-color-text-tertiary);
+}
+
+.disclaimer-page.is-dark .disclaimer-card,
+.disclaimer-page.is-dark .disclaimer-nav {
+  border-color: color-mix(in srgb, var(--ant-color-border) 78%, transparent);
 }
 
 /* ---------- 响应式 ---------- */
@@ -480,6 +515,12 @@
     align-items: flex-start;
     gap: 10px;
     padding: 12px 0;
+  }
+
+  .disclaimer-header__right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
   }
 
   .disclaimer-main {
@@ -522,7 +563,8 @@
 
 @media (max-width: 520px) {
   .disclaimer-steps {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     gap: 6px;
     overflow-x: auto;
     padding-bottom: 2px;

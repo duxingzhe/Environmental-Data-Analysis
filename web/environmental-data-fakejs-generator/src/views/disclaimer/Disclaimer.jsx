@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { App as AntApp, Alert, Button, Checkbox } from 'antd';
+import { App as AntApp, Alert, Button, Checkbox, Switch, Tooltip } from 'antd';
 import {
   ArrowRightOutlined,
+  BulbOutlined,
   CheckCircleOutlined,
   CloseCircleOutlined,
   DesktopOutlined,
@@ -15,6 +16,7 @@ import {
 } from '@ant-design/icons';
 import { useNavigate } from 'react-router';
 import { siteConfig } from '../../config/siteConfig.js';
+import { useThemeStore } from '../../store/themeStore.js';
 import {
   acceptDisclaimer,
   clearDisclaimer,
@@ -79,6 +81,8 @@ const GENERATOR_PAGES = [
 function DisclaimerContent() {
   const navigate = useNavigate();
   const { message } = AntApp.useApp();
+  const isDarkMode = useThemeStore((state) => state.isDarkMode);
+  const toggleTheme = useThemeStore((state) => state.toggleTheme);
   const acceptedInitially = hasAcceptedDisclaimer();
   const [agreed, setAgreed] = useState(acceptedInitially);
   const [checked, setChecked] = useState(acceptedInitially);
@@ -116,7 +120,7 @@ function DisclaimerContent() {
   };
 
   return (
-    <div className="disclaimer-page">
+    <div className={`disclaimer-page${isDarkMode ? ' is-dark' : ''}`}>
       <header className="disclaimer-header">
         <div className="disclaimer-header__inner">
           <div className="disclaimer-brand">
@@ -126,14 +130,26 @@ function DisclaimerContent() {
               <span>模拟数据生成 · 本地离线运行</span>
             </div>
           </div>
-          <ol className="disclaimer-steps" aria-label="使用步骤导航">
-            {STEPS.map((step) => (
-              <li key={step.index} className={step.active ? 'is-active' : ''}>
-                <span className="disclaimer-steps__num">{step.index}</span>
-                {step.label}
-              </li>
-            ))}
-          </ol>
+          <div className="disclaimer-header__right">
+            <ol className="disclaimer-steps" aria-label="使用步骤导航">
+              {STEPS.map((step) => (
+                <li key={step.index} className={step.active ? 'is-active' : ''}>
+                  <span className="disclaimer-steps__num">{step.index}</span>
+                  {step.label}
+                </li>
+              ))}
+            </ol>
+            <Tooltip title={isDarkMode ? '切换到明亮模式' : '切换到暗黑模式'}>
+              <Switch
+                size="small"
+                aria-label="切换暗黑和明亮模式"
+                checked={isDarkMode}
+                onChange={toggleTheme}
+                checkedChildren={<BulbOutlined />}
+                unCheckedChildren={<BulbOutlined />}
+              />
+            </Tooltip>
+          </div>
         </div>
       </header>
 
