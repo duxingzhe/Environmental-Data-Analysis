@@ -15,9 +15,10 @@ import {
 } from 'antd';
 import FormField from '../../components/FormField.jsx';
 import AuthLayout from '../../components/AuthLayout.jsx';
+import { siteConfig } from '../../config/siteConfig.js';
 import './Login.css';
 
-const title = '环境数据登记系统';
+const title = siteConfig.systemName;
 
 const features = [
   { icon: EnvironmentOutlined, text: '环境监测数据统一登记' },

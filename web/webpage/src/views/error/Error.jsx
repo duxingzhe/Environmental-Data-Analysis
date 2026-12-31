@@ -7,9 +7,10 @@ import {
 import { Button } from 'antd';
 import { useNavigate } from 'react-router';
 import AuthLayout from '../../components/AuthLayout.jsx';
+import { siteConfig } from '../../config/siteConfig.js';
 import './Error.css';
 
-const title = '环境数据登记系统';
+const title = siteConfig.systemName;
 
 const notes = [
   { icon: EnvironmentOutlined, text: '监测点位未备案' },

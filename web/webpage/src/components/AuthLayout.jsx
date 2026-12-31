@@ -1,7 +1,10 @@
 import { GlobalOutlined } from '@ant-design/icons';
 import { App as AntApp } from 'antd';
 import Features from './Features.jsx';
+import { siteConfig } from '../config/siteConfig.js';
 import './AuthLayout.css';
+
+const currentYear = new Date().getFullYear()
 
 export default function AuthLayout({
   badge,
@@ -39,7 +42,7 @@ export default function AuthLayout({
         </main>
 
         <footer className="auth-footer">
-          © 2026 环境数据登记系统 · 数据安全管理平台
+          © {currentYear} {siteConfig.systemName} · 数据安全管理平台
         </footer>
       </div>
     </AntApp>

@@ -1,0 +1,11 @@
+.index-card {
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.index-card__enter .anticon {
+  margin-left: 8px;
+  font-size: 14px;
+}
