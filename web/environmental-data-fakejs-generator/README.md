@@ -1,54 +1,103 @@
-# React + TypeScript + Vite
+# 环境模拟数据生成平台
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+面向环境监测场景的模拟数据生成工具，基于 React 19 + Vite + Ant Design 6 构建。通过 [fakerZH_CN](https://fakerjs.dev/) 生成企业废水排口的监测记录，按业务规则模拟「连续超标」事件，并一键导出可直接在 MariaDB 中执行的 INSERT 脚本，用于环境数据分析的测试与演示。
 
-Currently, two official plugins are available:
+> 本平台生成的数据均为随机模拟数据，不代表任何真实企业或排口的实际监测情况。首次使用需阅读并同意免责声明，同意记录保存在浏览器 localStorage 中。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 功能特性
 
-## Expanding the ESLint configuration
+- **监测数据模拟**：内置化学需氧量（COD）、氨氮、总磷、总氮、悬浮物 5 项水质指标，每项指标带有正常浓度区间、限值与波动幅度配置
+- **连续超标事件模拟**：先按状态机思路为每个排口放置超标窗口，再逐采样周期生成浓度值并按限值判定超标，最后将同一排口、同一指标连续超标的记录合并为超标事件（含峰值、持续时长、处置状态）
+- **可复现的随机数据**：支持配置随机种子（seed），相同配置可稳定复现同一批数据
+- **SQL 脚本导出**：生成带注释头的 MariaDB INSERT 脚本（分批多行插入），支持在线预览（关键字/字符串高亮）、复制与下载
+- **统计概览**：实时展示记录数、超标数、超标率、事件数、最长连续超标周期等统计信息
+- **明暗主题切换**：基于 zustand 的主题状态管理
+- **免责声明门禁**：访问生成器页面之前必须先同意免责声明
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 技术栈
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+| 类别 | 技术 |
+| --- | --- |
+| 框架 | React 19 |
+| 构建工具 | Vite 8 |
+| UI 组件库 | Ant Design 6 + @ant-design/icons |
+| 图表 | @ant-design/charts |
+| 路由 | react-router 8 |
+| 状态管理 | zustand |
+| 数据模拟 | @faker-js/faker（中文 locale） |
+| 代码规范 | ESLint 10（flat config） |
+
+## 快速开始
+
+```bash
+# 安装依赖
+npm install
+
+# 启动开发服务器
+npm run dev
+
+# 生产构建
+npm run build
+
+# 本地预览构建产物
+npm run preview
+
+# 代码检查
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 项目结构
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
 ```
+src/
+├── components/
+│   ├── AuthLayout.jsx        # 首页版式布局（Hero / 特性区）
+│   ├── FormField.jsx         # 通用表单字段封装
+│   └── generator/            # 生成器面板组件（表单、表格、统计、SQL 输出）
+├── config/
+│   └── siteConfig.js         # 站点统一配置（系统名称等）
+├── router/
+│   └── Router.jsx            # 路由定义与免责声明门禁
+├── store/
+│   └── themeStore.js         # 主题状态（zustand）
+├── style/
+│   └── Token.jsx             # 主题 Token 映射
+├── utils/
+│   ├── disclaimerStore.js    # 免责声明同意状态（localStorage）
+│   └── monitorGenerator.js   # 核心数据生成与 SQL 构建逻辑
+└── views/                    # 页面（首页 / 生成器 / 免责声明 / 404）
+```
+
+## 页面路由
+
+| 路径 | 说明 |
+| --- | --- |
+| `/Index` | 首页，功能介绍与入口 |
+| `/generator` | 数据生成器（需先同意免责声明） |
+| `/disclaimer` | 免责声明页 |
+| `*` | 404 错误页 |
+
+## 数据生成流程
+
+核心逻辑位于 [monitorGenerator.js](src/utils/monitorGenerator.js)：
+
+1. **参数校验与种子初始化**：合并默认配置，按 seed 初始化 faker 随机源，保证结果可复现
+2. **时间轴构建**：根据起始时间、时长与采样间隔生成采样时间序列
+3. **超标窗口放置**：为每个排口随机放置若干超标事件窗口，同一指标窗口之间预留间隔步长，避免被误合并
+4. **浓度值生成**：窗口内按限值的 1.08 ~ 1.82 倍生成超标浓度，窗口外按正常区间叠加噪声生成达标浓度
+5. **事件合并**：按时间顺序扫描，将连续超标记录归入同一事件并标记连续序号，回填事件 ID
+6. **SQL 输出**：将监测记录表（`env_monitor_record`）与超标事件表（`env_exceed_event`）转换为分批 INSERT 语句
+
+## 主要可配置项
+
+| 配置项 | 说明 | 默认值 |
+| --- | --- | --- |
+| 企业数量 | 生成模拟企业的数量 | 3 |
+| 每企业排口数 | 每家企业的废水排口数量 | 2 |
+| 监测指标 | 参与模拟的水质指标 | COD、氨氮、总磷 |
+| 监测时长 | 模拟的总时长（小时） | 24 |
+| 采样间隔 | 采样周期（分钟） | 60 |
+| 每排口事件数 | 每个排口放置的连续超标事件数 | 2 |
+| 事件持续范围 | 单个事件的最小 / 最大持续步长 | 2 ~ 5 |
+| 随机种子 | 控制随机结果可复现 | 20261231 |
+| 起始时间 | 采样序列的起始时间 | 2026-12-29 00:00:00 |
